@@ -1,80 +1,46 @@
-# PeePal – Restroom Rescue at Your Fingertips 🚻
+# PeePal
 
-PeePal is a mobile iOS app that helps you **find clean and accessible restrooms nearby** — anytime, anywhere.  
-With real-time GPS navigation, user ratings, and the ability to add new restrooms, PeePal makes sure you never have to rush around searching again.
+An iPhone app that finds the best restroom near you that is open now. It covers Boston.
 
----
+![PeePal logo](FINAL_%3C55%3E/Assets.xcassets/logo.imageset/logo.png)
 
-## 🎯 Target Audience
-PeePal is for **everyone** — travelers, parents, commuters, or anyone caught in an urgent moment without knowing where the nearest clean restroom is.  
-It’s especially useful for:
-- Tourists in unfamiliar areas  
-- People with medical conditions who need quick access  
-- Families with small children  
+## What it does
 
----
+- **Best pick right now.** The nearest open restroom with no passcode and no reported problem, with one button for walking directions.
+- **Everything nearby.** A map and a list sorted by distance, with opening hours, ratings and known problems.
+- **Search and filters.** Open now, accessible, no passcode, tampons.
+- **Contribute.** Rate a place, report a problem, or add a restroom by moving the map under a pin.
+- **Siri.** "Find a restroom with PeePal."
 
-## 💡 Why PeePal Matters
-We’ve all been in that uncomfortable situation — you need a restroom fast, but you can’t find one nearby, or the one you find is in poor condition.  
-PeePal solves this by:
-- Providing **real-time locations**  
-- Offering **community-driven ratings**  
-- Making information **accessible in seconds**
+Finding a restroom never needs an account. Rating, reporting and adding do.
 
----
+## Run it
 
-## ✨ Key Features
-- **🔍 Restroom Locator:**  
-  See the nearest public restrooms on an interactive map.  
-  Locations are sorted by distance from your current position.
+You need Xcode 26 or later. The app runs on iOS 16.4 and later.
 
-- **📝 Detailed Information:**  
-  View cleanliness ratings, operating hours, amenities (like tampon vending machines), and accessibility info (gender-neutral, family-friendly).
+1. Clone this repository and open `FINAL_<55>.xcodeproj`.
+2. Choose the **PeePal Demo** scheme and an iPhone simulator, then press Run.
+3. In the simulator, set Features > Location > Custom Location to 42.3554, -71.0640 (Boston Common).
 
-- **⭐ Ratings & Reviews:**  
-  Rate restrooms based on cleanliness and facilities.  
-  Ratings range from 1 (Unacceptable) to 5 (Great Facilities).
+**PeePal Demo** keeps everything on the device, with invented ratings. Any email and password sign you in.
+That only holds when Xcode starts the app: opened later from its icon, the same app uses the team's Firebase project.
+**PeePal** uses the team's Firebase project, so anything you add there is seen by everyone.
 
-- **➕ Add a Restroom:**  
-  Contribute by adding restrooms to the database with name, address, details, and amenities.
+To run the UI tests, choose PeePal Demo and press Command-U.
 
-- **🚩 Report Issues:**  
-  Flag restrooms that are unclean, inaccurate, or inaccessible.  
-  Reports are reviewed by the backend team.
+## How it is built
 
-- **👤 User Profile:**  
-  - View your ratings, added restrooms, and reports.  
-  - Secure login & signup via Firebase Authentication.
+SwiftUI with a MapKit map, Firebase Auth (email and password) and Cloud Firestore.
 
----
+| Folder | What is in it |
+|---|---|
+| `App` | Start-up, shared state, colours and type, the Siri shortcut |
+| `Models` | A restroom, its opening hours, and the 15 starter places |
+| `Services` | One interface with two versions: Firebase and demo |
+| `Screens` | Welcome, home, details, add, account |
 
+The design rules are in [design.md](design.md).
 
-## 🛠 Technology Stack
-- **Frontend:** Swift (iOS)  
-- **Backend & Database:** Firebase Cloud Firestore  
-- **Authentication:** Firebase Auth (Email, Google, Facebook)  
-- **Sensors:** GPS for location, Camera for restroom photos  
+## Team
 
----
-
-## 📍 How It Works
-1. **Open PeePal** – The map centers on your current location.  
-2. **Find a Restroom** – Browse nearby options with details and ratings.  
-3. **Contribute** – Add new restrooms, leave ratings, or report issues.  
-4. **Build the Community** – The more users contribute, the better the restroom network becomes.
-
----
-
-## 🚀 Getting Started
-**Prerequisites**
-- iOS device or simulator
-- Xcode installed
-- Firebase project setup (API keys required)
-
-**Installation**
-```bash
-# Clone the repository
-git clone  https://github.com/XinjieShen121/PeePal-IOS-APP-Development.git
-
-# Open in Xcode and run
-open PeePal.xcodeproj
+A course project by four students in autumn 2024. Redesigned by Serena Shen in December 2026.
